@@ -1,33 +1,96 @@
-# Server builder bot
+# KiteBot
 
-1. At https://discord.com/developers/applications make a New Application. On the Bot page, copy the token.
-2. OAuth2 > URL Generator: tick `bot` and `applications.commands`, then Administrator. Open the link and add the bot to an empty server.
-3. Turn on Community in Server Settings first if you want real announcement channels.
-4. Save the token in a file called `token.txt` in this folder. Never share it or upload it.
-5. In a terminal in this folder:
+A Discord bot that builds a whole server from a preset, talks in voice calls, and comes with a desktop control panel. Made by **KiteGaming_Dev**. Built for Windows.
 
-       python3 -m venv venv
-       ./venv/bin/pip install "discord.py>=2.7"
-       ./venv/bin/python bot.py
-
-6. In Discord type `/setup`, then give yourself the Owner role.
-
-Edit presets/creator.json to change roles and channels. Copy it to make a new preset.
-
-## Control panel
-Stop bot.py, then run `./venv/bin/python app.py`. If tkinter is missing: `sudo apt install python3-tk`.
-The bot is online while the window is open.
-
-## Version 3
-Needs `py -m pip install "discord.py[voice]>=2.7"`. Run `py app.py`.
-Voice follow: in Discord turn on Settings > Advanced > Developer Mode, right-click yourself, Copy User ID.
-Use /rolepanel in a channel to post the role menu. The bot's role must sit above the roles it gives.
-
-## Sharing with a friend
-They make their OWN bot and token at discord.com/developers, turn on Server Members Intent and
-Message Content Intent, invite it, then double-click setup.bat. Never send anyone your token.txt.
-
----
-Made by KiteGaming_Dev
 - YouTube: https://www.youtube.com/@KiteGamingDev
 - Discord: https://discord.gg/RqveH7qJ3M
+
+## What it does
+
+- Builds categories, channels, roles and permissions from a preset
+- Control panel to manage servers, channels, roles and presets
+- Free text-to-speech (Windows voices or Piper), no subscription
+- Follows you into voice, quiet rooms, and claiming the bot
+- Tickets, role menus, welcome messages, mod log and YouTube upload alerts
+
+## Setup
+
+Everyone runs their **own** bot with their own token.
+
+1. Install Python 3 from https://www.python.org/downloads/ and tick **Add python.exe to PATH**.
+2. Download this project (**Code > Download ZIP**) and use **Extract All**.
+3. At https://discord.com/developers/applications create a **New Application**.
+4. On the **Bot** page, turn on **Server Members Intent** and **Message Content Intent**, then save. Copy the token (use **Reset Token** if you can't see it).
+5. On **OAuth2 > URL Generator**, tick `bot` and `applications.commands`, then **Administrator**. Open the link at the bottom and add the bot to your server.
+6. Double-click `setup.bat` and paste your token when asked.
+7. Optional, for natural voices: double-click `voices.bat`, then restart the bot.
+
+After the first time, run `py app.py`. The bot is only online while it is running.
+
+**Never share or upload `token.txt`.** Anyone who has it controls your bot.
+
+## First steps in Discord
+
+1. **Server Settings > Enable Community** (needed for announcement, forum and stage channels).
+2. On an empty server, run `/setup`, then give yourself the Owner role.
+3. `/config` to pick your roles, channels and voice.
+4. `/community`, `/ticketpanel`, `/rolepanel` and `/youtube` as needed. `/setuphelp` shows a short guide.
+
+## Commands
+
+| Who | Commands |
+|---|---|
+| Everyone | `/say` `/join` `/ping` `/serverinfo` `/avatar` `/roll` `/coinflip` `/unclaim` (your own claim) |
+| Staff | `/quiet` `/claim` |
+| Manage Messages | `/purge` `/poll` |
+| Moderate Members | `/timeout` |
+| Manage Channels | `/slowmode` `/lock` `/unlock` |
+| Move Members | `/leave` |
+| Manage Server | `/announce` `/volume` |
+| Administrator | `/setup` `/config` `/community` `/rolepanel` `/ticketpanel` `/youtube` `/youtube_remove` `/botavatar` `/setuphelp` |
+
+## Presets
+
+Presets are JSON files in the `presets` folder. `creator.json` is the default and is written for KiteGaming_Dev, so edit the names and welcome message. `friend.json` is a plain version with no roles. You can also use **Save as preset** in the control panel.
+
+**Wipe and build** deletes every channel and message in the server. There is no undo.
+
+## Your settings
+
+Settings are saved in `config.json`. Use **Export settings** and **Import settings** in the control panel to move them. To update the bot, replace the code files and keep `token.txt`, `config.json` and `voices`. Back up presets you have edited.
+
+## Troubleshooting
+
+**The window closes or says Python is not found.** Install Python with **Add python.exe to PATH** ticked, then run `setup.bat` again.
+
+**It says the token is missing or login failed.** Check the file is not secretly named `token.txt.txt` (File Explorer > View > File name extensions). If the token is wrong, reset it in the developer portal and paste the new one into `token.txt`.
+
+**It says privileged intents are required.** Turn on both intents from step 4.
+
+**Slash commands do not show up.** Keep the bot running and press **Ctrl+R** in Discord. Check it was invited with `applications.commands`.
+
+**Missing permissions, or roles cannot be given.** Drag the bot's role above the roles it manages in **Server Settings > Roles**. Role menus never give out roles with staff powers.
+
+**Announcement or forum channels fail.** Turn on Community.
+
+**The bot is silent.** It must be in your call (`/join`). Right-click it and check **User Volume**, then check `/volume`. Try the `windows` voice in `/config`.
+
+**Muted people are not read out.** Turn on **Speak for muted typers** in `/config`. They must type in that voice channel's own chat.
+
+**voices.bat fails.** Check your internet connection and that Python installed correctly, then run it again.
+
+**The bot will not move.** Someone may have claimed it. The claimer or an admin can use `/unclaim`.
+
+**Voice follow does nothing.** In Discord turn on **Settings > Advanced > Developer Mode**, right-click yourself, **Copy User ID**, paste it in the **Voice** tab and save.
+
+**No upload alerts.** Use the channel ID that starts with `UC`, not the @handle. Only videos posted after you add the channel are announced, the bot checks every 5 minutes, and it needs a channel ending in `video-announcements` or one chosen in `/config`.
+
+**Everything happens twice.** Two copies of the bot are running. Close one (check Task Manager for `pythonw.exe` if you use Start with Windows).
+
+**Deleted messages are missing from the mod log.** It only sees messages sent since the bot started.
+
+Still stuck? Take a screenshot of the error (never of your token) and ask in the Discord.
+
+## License
+
+KiteBot (c) 2026 KiteGaming_Dev. All rights reserved.
