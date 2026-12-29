@@ -30,4 +30,4 @@ Message Content Intent, invite it, then double-click setup.bat. Never send anyon
 ---
 Made by KiteGaming_Dev
 - YouTube: https://www.youtube.com/@KiteGamingDev
-- Discord: https://discord.gg/CcvYAkQM
+- Discord: https://discord.gg/RqveH7qJ3M
