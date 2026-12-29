@@ -13,6 +13,10 @@ A Discord bot that builds a whole server from a preset, talks in voice calls, an
 - Follows you into voice, quiet rooms, and claiming the bot
 - Tickets, role menus, welcome messages, mod log and YouTube upload alerts
 
+## Important
+
+KiteBot asks for **Administrator**, so only run code you trust and keep your token private. The server owner must run `/terms` and accept the [privacy policy](PRIVACY.md) before the bot works.
+
 ## Setup
 
 Everyone runs their **own** bot with their own token.
@@ -35,6 +39,12 @@ After the first time, run `py app.py`. The bot is only online while it is runnin
 2. On an empty server, run `/setup`, then give yourself the Owner role.
 3. `/config` to pick your roles, channels and voice.
 4. `/community`, `/ticketpanel`, `/rolepanel` and `/youtube` as needed. `/setuphelp` shows a short guide.
+
+## Rules
+
+`/rules` posts **basic**, **detailed** or **strict** rules, and updates the ones it posted before.
+
+Server owners use `/terms`; administrators use `/rules`.
 
 ## Commands
 
@@ -93,4 +103,4 @@ Still stuck? Take a screenshot of the error (never of your token) and ask in the
 
 ## License
 
-KiteBot (c) 2026 KiteGaming_Dev. Free to use and change. You may share it if you credit KiteGaming_Dev and keep `credit.py` unedited. Selling it is not allowed. See [LICENSE](LICENSE) for the full terms.
+Free to use and change. Share it only with credit and an unedited `credit.py`. No selling or paid setups. See [LICENSE](LICENSE).

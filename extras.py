@@ -322,6 +322,8 @@ async def community(i: discord.Interaction):
 async def on_message(m):
     if m.author.bot or not m.guild or m.type not in (discord.MessageType.default, discord.MessageType.reply):
         return
+    if not terms.accepted(m.guild):
+        return
     await maybe_speak(m)
     name = getattr(m.channel, "name", "")
     if name.endswith("video-ideas"):
@@ -337,7 +339,7 @@ async def on_message(m):
 async def on_member_join(member):
     await modlog(member.guild, f"Joined: {member.mention} ({member.name})")
     channel = chosen(member.guild, "welcome", "welcome")
-    if channel and not member.bot and conf(member.guild.id).get("welcome_on", True):
+    if channel and terms.accepted(member.guild) and not member.bot and conf(member.guild.id).get("welcome_on", True):
         await channel.send(f"Welcome {member.mention}! Read the rules and say hi.")
 
 
@@ -724,6 +726,8 @@ async def unclaim(i: discord.Interaction):
 
 # ---------- mod log ----------
 async def modlog(guild, text):
+    if not terms.accepted(guild):
+        return
     channel = chosen(guild, "modlog", "mod-logs")
     if channel:
         await channel.send(text[:2000], allowed_mentions=discord.AllowedMentions.none())
@@ -751,7 +755,8 @@ async def on_member_update(before, after):
 @command("administrator")
 async def setuphelp(i: discord.Interaction):
     """How to set this bot up"""
-    steps = ["Put the bot's role above any role it should give out.",
+    steps = ["The server owner runs `/terms` in the rules channel.",
+             "Put the bot's role above any role it should give out.",
              "Turn on Community in Server Settings.",
              "`/setup` builds channels on an empty server.",
              "`/config` picks your roles, channels and voice.",
@@ -766,3 +771,5 @@ async def setuphelp(i: discord.Interaction):
 async def kite(i: discord.Interaction):
     """A little something"""
     await reply(i, credit.line())
+
+import terms  # noqa: E402  (needs everything above)

@@ -9,9 +9,14 @@ changed or not, if you:
 2. Include credit.py unedited, keep its /kite command working,
    and keep this license.
 
-You may not sell KiteBot or anything built from it, or claim you made it.
+You may not sell KiteBot or anything built from it, charge for setting it up
+or running it for others, or claim you made it.
 
 The "All rights reserved" notices in the code files are subject to the
 permissions above.
+
+You are responsible for how you run KiteBot, including following Discord's
+Terms of Service. KiteGaming_Dev is not liable for any damage or data loss
+from using it.
 
 KiteBot comes with no warranty. Use it at your own risk.
