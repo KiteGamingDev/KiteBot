@@ -1,1 +1,17 @@
-KiteBot (c) 2026 KiteGaming_Dev. All rights reserved.
+KiteBot License
+Copyright (c) 2026 KiteGaming_Dev
+
+You may use and change KiteBot for free. You may share or re-upload it,
+changed or not, if you:
+
+1. Clearly credit KiteGaming_Dev and link to the original project:
+   https://github.com/KiteGamingDev/KiteBot
+2. Include credit.py unedited, keep its /kite command working,
+   and keep this license.
+
+You may not sell KiteBot or anything built from it, or claim you made it.
+
+The "All rights reserved" notices in the code files are subject to the
+permissions above.
+
+KiteBot comes with no warranty. Use it at your own risk.

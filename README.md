@@ -93,4 +93,4 @@ Still stuck? Take a screenshot of the error (never of your token) and ask in the
 
 ## License
 
-KiteBot (c) 2026 KiteGaming_Dev. All rights reserved.
+KiteBot (c) 2026 KiteGaming_Dev. Free to use and change. You may share it if you credit KiteGaming_Dev and keep `credit.py` unedited. Selling it is not allowed. See [LICENSE](LICENSE) for the full terms.
