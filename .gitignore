@@ -1,0 +1,5 @@
+token.txt
+config.json
+voices/
+__pycache__/
+*settings*.json
