@@ -1,9 +1,12 @@
 # KiteBot (c) 2026 KiteGaming_Dev. All rights reserved.
+__version__ = "1.0"
 import asyncio, json, os, re, subprocess, sys, threading, time
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, messagebox, simpledialog, filedialog
 import discord
+from logsetup import log as logger
+from version import VERSION
 from bot import bot, build, get_token, PRESETS
 import extras
 
@@ -16,7 +19,8 @@ def clean(text):  # colour emoji can crash Tk on Linux
 
 
 root = tk.Tk()
-root.title("KiteBot Control Panel - by KiteGaming_Dev")
+root.title(f"KiteBot Control Panel v{VERSION} - by KiteGaming_Dev")
+root.report_callback_exception = lambda *exc: logger.error("Panel error", exc_info=exc)
 if "--minimized" in sys.argv:
     root.after(300, root.iconify)
 root.geometry("980x640")
@@ -52,6 +56,7 @@ tabs.pack(side="left", fill="both", expand=True, padx=(0, 8))
 
 
 def log(msg):
+    logger.info("%s", msg)
     logbox.insert("end", f"{time.strftime('%H:%M')}  {clean(msg)}\n")
     logbox.see("end")
 

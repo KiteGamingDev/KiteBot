@@ -1,4 +1,5 @@
 # KiteBot (c) 2026 KiteGaming_Dev. All rights reserved.
+__version__ = "1.0"
 """Free, offline text-to-speech with the voices built into Windows."""
 import asyncio, io, os, re, subprocess, tempfile, wave
 from pathlib import Path

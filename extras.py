@@ -1,4 +1,5 @@
 # KiteBot (c) 2026 KiteGaming_Dev. All rights reserved.
+__version__ = "1.2"
 """Voice following, slash commands and the role picker."""
 import datetime, json, random, re, time
 import xml.etree.ElementTree as ET
@@ -9,6 +10,8 @@ from discord import app_commands
 from bot import bot, HERE
 import tts
 import credit
+from logsetup import log
+from version import VERSION, report
 
 CONFIG = HERE / "config.json"
 settings = {"follow_id": 0, "follow": False}
@@ -262,6 +265,7 @@ async def ping(i: discord.Interaction):
 
 @bot.tree.error
 async def on_error(i, error):
+    log.error("Command failed", exc_info=error)
     send = i.followup.send if i.response.is_done() else i.response.send_message
     await send(f"Couldn't do that: {error}", ephemeral=True)
 
@@ -459,7 +463,7 @@ async def check_uploads():
                         info["posted"].append(vid)
                         save()
             except Exception as err:
-                print(f"Upload check failed: {err}")
+                log.warning("Upload check failed: %s", err)
 
 
 @command("administrator")
@@ -755,10 +759,11 @@ async def on_member_update(before, after):
 @command("administrator")
 async def setuphelp(i: discord.Interaction):
     """How to set this bot up"""
-    steps = ["The server owner runs `/terms` in the rules channel.",
-             "Put the bot's role above any role it should give out.",
+    steps = ["Put the bot's role above any role it should give out.",
              "Turn on Community in Server Settings.",
              "`/setup` builds channels on an empty server.",
+             "`/rules` posts the rules (basic, detailed or strict).",
+             "The **server owner** runs `/terms` in the rules channel. Everything else stays locked until then.",
              "`/config` picks your roles, channels and voice.",
              "`/community` adds AutoMod and the welcome screen.",
              "`/ticketpanel` and `/rolepanel` post the buttons and menus.",
@@ -770,6 +775,18 @@ async def setuphelp(i: discord.Interaction):
 @command()
 async def kite(i: discord.Interaction):
     """A little something"""
-    await reply(i, credit.line())
+    await reply(i, f"{credit.line()}\nVersion {VERSION}")
+
+@command()
+async def version(i: discord.Interaction):
+    """Which version of KiteBot is running"""
+    await reply(i, report())
+
+
+@command()
+async def form(i: discord.Interaction):
+    """Report a problem or suggest an idea"""
+    await reply(i, "Found a problem or have an idea? Never paste your bot token.\nhttps://docs.google.com/forms/d/e/1FAIpQLSd--Er5KSrRf58ukyvGAEk3ssf1GVZZSw39lHwfLqCpnXnSPw/viewform")
+
 
 import terms  # noqa: E402  (needs everything above)

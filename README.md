@@ -15,7 +15,7 @@ A Discord bot that builds a whole server from a preset, talks in voice calls, an
 
 ## Important
 
-KiteBot asks for **Administrator**, so only run code you trust and keep your token private. The server owner must run `/terms` and accept the [privacy policy](PRIVACY.md) before the bot works.
+KiteBot asks for **Administrator**, so only run code you trust and keep your token private. The server owner must run `/terms` and accept the [privacy policy](PRIVACY.md) to unlock the bot.
 
 ## Setup
 
@@ -37,8 +37,10 @@ After the first time, run `py app.py`. The bot is only online while it is runnin
 
 1. **Server Settings > Enable Community** (needed for announcement, forum and stage channels).
 2. On an empty server, run `/setup`, then give yourself the Owner role.
-3. `/config` to pick your roles, channels and voice.
-4. `/community`, `/ticketpanel`, `/rolepanel` and `/youtube` as needed. `/setuphelp` shows a short guide.
+3. Run `/rules` in your rules channel and pick a level.
+4. **The server owner runs `/terms`** in the rules channel and accepts the privacy policy. Until then only `/setup`, `/rules`, `/terms` and `/setuphelp` work.
+5. `/config` to pick your roles, channels and voice.
+6. `/community`, `/ticketpanel`, `/rolepanel` and `/youtube` as needed.
 
 ## Rules
 
@@ -50,7 +52,7 @@ Server owners use `/terms`; administrators use `/rules`.
 
 | Who | Commands |
 |---|---|
-| Everyone | `/say` `/join` `/ping` `/serverinfo` `/avatar` `/roll` `/coinflip` `/unclaim` (your own claim) |
+| Everyone | `/say` `/join` `/ping` `/serverinfo` `/avatar` `/roll` `/coinflip` `/version` `/unclaim` (your own claim) |
 | Staff | `/quiet` `/claim` |
 | Manage Messages | `/purge` `/poll` |
 | Moderate Members | `/timeout` |
@@ -99,7 +101,11 @@ Settings are saved in `config.json`. Use **Export settings** and **Import settin
 
 **Deleted messages are missing from the mod log.** It only sees messages sent since the bot started.
 
-Still stuck? Take a screenshot of the error (never of your token) and ask in the Discord.
+Still stuck? Check `kitebot.log` in the bot folder for the error, then use the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSd--Er5KSrRf58ukyvGAEk3ssf1GVZZSw39lHwfLqCpnXnSPw/viewform) or ask in the Discord.
+
+## Report a problem or suggest something
+
+Use the [KiteBot feedback form](https://docs.google.com/forms/d/e/1FAIpQLSd--Er5KSrRf58ukyvGAEk3ssf1GVZZSw39lHwfLqCpnXnSPw/viewform). You can also type `/form` in Discord. Include your version from `/version`. **Never paste your bot token.**
 
 ## License
 

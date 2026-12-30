@@ -1,4 +1,5 @@
 # KiteBot (c) 2026 KiteGaming_Dev. See LICENSE.
+__version__ = "1.2"
 """Owner acceptance of the privacy policy, and server rules."""
 import discord
 from discord import app_commands
@@ -6,6 +7,7 @@ from bot import bot
 from extras import conf, save, reply
 
 VERSION = 1
+OPEN = ("terms", "setup", "rules", "setuphelp", "version", "form")  # needed before accepting
 POLICY = "https://github.com/KiteGamingDev/KiteBot/blob/main/PRIVACY.md"
 NOTICE = ("**KiteBot privacy notice**\n"
           "This bot reads messages to run its features (text-to-speech, reactions). "
@@ -18,7 +20,7 @@ def accepted(guild):
 
 
 async def gate(i):
-    if not i.guild or accepted(i.guild) or (i.command and i.command.name == "terms"):
+    if not i.guild or accepted(i.guild) or (i.command and i.command.name in OPEN):
         return True
     await reply(i, "The server owner has to run /terms and accept the privacy policy first.")
     return False
@@ -62,7 +64,7 @@ async def on_guild_join(guild):
     channels = [guild.system_channel, *guild.text_channels]
     target = next((c for c in channels if c and c.permissions_for(guild.me).send_messages), None)
     if target:
-        await target.send(f"Thanks for adding KiteBot. The **server owner** must run `/terms` before it works.\n{POLICY}")
+        await target.send(f"Thanks for adding KiteBot. To start: `/setup` builds the channels (skip if you have them), then the **server owner** runs `/terms` in the rules channel. Other commands stay locked until then.\n{POLICY}")
 
 
 # ---------- rules ----------

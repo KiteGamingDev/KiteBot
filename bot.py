@@ -1,5 +1,7 @@
 # KiteBot (c) 2026 KiteGaming_Dev. All rights reserved.
+__version__ = "1.0"
 import asyncio, json, os
+import logsetup  # noqa: F401  (starts the log file)
 from pathlib import Path
 import discord
 from discord import app_commands
